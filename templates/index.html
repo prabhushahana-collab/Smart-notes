@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, clean personal notes application.">
+  <title>Smart Notes | Your thoughts, organized</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Smart Notes home">
+        <span class="brand-mark">✦</span>
+        <span>smart<span class="brand-light">notes</span></span>
+      </a>
+      <span class="topbar-label"><span class="status-dot"></span> Your personal space</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE SPACE FOR BIG IDEAS</p>
+      <h1>Your thoughts,<br><span>beautifully organized.</span></h1>
+      <p class="intro-copy">Capture a thought before it slips away. Your notes are saved safely and ready whenever you need them.</p>
+    </section>
+
+    <section class="composer panel" aria-labelledby="composer-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">QUICK CAPTURE</p>
+          <h2 id="composer-title">Write a note</h2>
+        </div>
+        <span class="compose-icon" aria-hidden="true">✎</span>
+      </div>
+      <form id="note-form">
+        <label class="sr-only" for="note-text">Your note</label>
+        <textarea id="note-text" name="text" rows="4" maxlength="5000"
+          placeholder="What's on your mind today?" required></textarea>
+        <div class="composer-footer">
+          <span class="hint">A small thought can become a big idea.</span>
+          <button id="save-button" type="submit">
+            <span>Save note</span><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="notes-section" aria-labelledby="notes-title">
+      <div class="notes-heading">
+        <div>
+          <p class="eyebrow">YOUR COLLECTION</p>
+          <h2 id="notes-title">Saved notes <span id="note-count" class="count">0</span></h2>
+        </div>
+        <span class="sort-label">Newest first ↓</span>
+      </div>
+      <div id="notes-list" class="notes-grid">
+        <div class="loading-state">Loading your notes…</div>
+      </div>
+    </section>
+
+    <footer>Made for your ideas <span>✦</span></footer>
+  </main>
+</body>
+</html>
